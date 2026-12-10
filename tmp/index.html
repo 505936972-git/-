@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥✨ 燊蛋 & 唐哥 宇宙至尊豪华爆闪殿堂 ✨🔥</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    :root {
+      --neon-pink: #ff00cc;
+      --neon-cyan: #00ffff;
+      --neon-yellow: #ffee00;
+      --neon-green: #00ff66;
+      --neon-orange: #ff6600;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090014;
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", Impact, sans-serif;
+      color: #fff;
+    }
+
+    /* 外围RGB跑马灯狂闪边框 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      border: 8px solid transparent;
+      border-image: linear-gradient(45deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0066ff, #cc00ff, #ff0000) 1;
+      animation: borderHue 1.5s linear infinite;
+      box-shadow: inset 0 0 35px rgba(255, 0, 204, 0.7), inset 0 0 70px rgba(0, 255, 255, 0.5);
+    }
+
+    @keyframes borderHue {
+      0% { filter: hue-rotate(0deg) brightness(1.2); }
+      100% { filter: hue-rotate(360deg) brightness(1.2); }
+    }
+
+    /* ==================== 第1层：倾斜无限滚动迪斯科照片砖墙 ==================== */
+    .disco-wall-wrap {
+      position: fixed;
+      inset: -35%;
+      z-index: 1;
+      transform: rotate(-14deg) scale(1.15);
+      overflow: hidden;
+      pointer-events: none;
+      animation: wallBeat 0.8s ease-in-out infinite alternate, wallHue 6s linear infinite;
+    }
+
+    @keyframes wallBeat {
+      0% { transform: rotate(-14deg) scale(1.12); }
+      100% { transform: rotate(-12deg) scale(1.20); }
+    }
+
+    @keyframes wallHue {
+      0% { filter: hue-rotate(0deg) saturate(1.9) contrast(1.15); }
+      100% { filter: hue-rotate(360deg) saturate(1.9) contrast(1.15); }
+    }
+
+    .disco-wall-track {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+      width: 100%;
+      animation: scrollWall 14s linear infinite;
+    }
+
+    @keyframes scrollWall {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .wall-tile {
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+      position: relative;
+    }
+
+    .wall-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .wall-tile:nth-child(odd) img {
+      animation: tileWobble 1.2s ease-in-out infinite alternate;
+    }
+
+    .wall-tile:nth-child(even) img {
+      animation: tileWobbleRev 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes tileWobble {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.14) rotate(3deg); }
+    }
+
+    @keyframes tileWobbleRev {
+      0% { transform: scale(1.12) rotate(3deg); }
+      100% { transform: scale(1) rotate(-3deg); }
+    }
+
+    /* 暗角遮罩确保中间按钮依然清晰炸眼 */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(10, 0, 25, 0.38) 0%, rgba(15, 0, 35, 0.72) 100%);
+    }
+
+    /* ==================== 第2层：旋转彩虹圣光 + 舞台左右扫射激光 ==================== */
+    .sunburst {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 220vmax;
+      height: 220vmax;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.42;
+      mix-blend-mode: screen;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #ff0080 0deg 10deg,
+        transparent 10deg 20deg,
+        #00ffff 20deg 30deg,
+        transparent 30deg 40deg,
+        #ffee00 40deg 50deg,
+        transparent 50deg 60deg
+      );
+      animation: spinSun 10s linear infinite;
+    }
+
+    @keyframes spinSun {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .laser {
+      position: fixed;
+      bottom: -10%;
+      width: 14px;
+      height: 150vh;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: bottom center;
+      filter: blur(3px);
+      opacity: 0.75;
+    }
+
+    .laser-left {
+      left: 8%;
+      background: linear-gradient(to top, #00ffff, #ff00ff, transparent);
+      box-shadow: 0 0 25px #00ffff, 0 0 50px #ff00ff;
+      animation: sweepLeft 2.4s ease-in-out infinite alternate;
+    }
+
+    .laser-right {
+      right: 8%;
+      background: linear-gradient(to top, #ffee00, #00ff66, transparent);
+      box-shadow: 0 0 25px #ffee00, 0 0 50px #00ff66;
+      animation: sweepRight 2.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepLeft {
+      0% { transform: rotate(-38deg); }
+      100% { transform: rotate(48deg); }
+    }
+
+    @keyframes sweepRight {
+      0% { transform: rotate(38deg); }
+      100% { transform: rotate(-48deg); }
+    }
+
+    /* ==================== 第3层：DVD全屏乱撞悬浮大头 ==================== */
+    .dvd-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .dvd-bouncer {
+      position: absolute;
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      padding: 5px;
+      background: conic-gradient(#ff0000, #ffea00, #00ff44, #00eaff, #b700ff, #ff0000);
+      box-shadow: 0 0 25px #ff00cc, 0 0 45px #00ffff;
+      animation: bouncerSpin 3.5s linear infinite;
+    }
+
+    .dvd-bouncer img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+    }
+
+    .dvd-tag {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #ff0055, #ffcc00);
+      color: #000;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes bouncerSpin {
+      0% { transform: rotate(-12deg) scale(0.95); }
+      50% { transform: rotate(12deg) scale(1.08); }
+      100% { transform: rotate(-12deg) scale(0.95); }
+    }
+
+    /* ==================== 第4层：3D环绕大头星环 ==================== */
+    .orbit-stage {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      z-index: 6;
+      pointer-events: none;
+      perspective: 900px;
+    }
+
+    .orbit-ring {
+      position: relative;
+      transform-style: preserve-3d;
+      animation: orbitSpin 9s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotateX(68deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+
+    .orbit-item {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      margin-left: -46px;
+      margin-top: -46px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #ffee00;
+      box-shadow: 0 0 25px #ff00cc, 0 0 40px #ffee00;
+    }
+
+    .orbit-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 底部左右探头大贴纸 */
+    .corner-peek {
+      position: fixed;
+      bottom: 34px;
+      width: 145px;
+      height: 145px;
+      z-index: 12;
+      pointer-events: none;
+      border-radius: 28px;
+      border: 5px solid #00ffff;
+      box-shadow: 0 0 30px #ff00cc, 0 0 50px #00ffff;
+      overflow: hidden;
+    }
+
+    .corner-peek img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .corner-left {
+      left: 18px;
+      transform-origin: bottom left;
+      animation: peekLeft 1.3s ease-in-out infinite alternate;
+    }
+
+    .corner-right {
+      right: 18px;
+      transform-origin: bottom right;
+      animation: peekRight 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes peekLeft {
+      0% { transform: rotate(-10deg) translateY(12px) scale(0.96); }
+      100% { transform: rotate(12deg) translateY(-8px) scale(1.06); }
+    }
+
+    @keyframes peekRight {
+      0% { transform: rotate(10deg) translateY(12px) scale(0.96); }
+      100% { transform: rotate(-12deg) translateY(-8px) scale(1.06); }
+    }
+
+    /* ==================== 顶部与底部拉斯维加斯跑马灯 ==================== */
+    .marquee-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 38px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(90deg, #ff0055, #ff9900, #ffee00, #00ff66, #00ccff, #aa00ff, #ff0055);
+      background-size: 200% 100%;
+      animation: bgSlide 3s linear infinite;
+      border-top: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      box-shadow: 0 0 25px rgba(255, 0, 204, 0.9);
+    }
+
+    .marquee-top { top: 8px; }
+    .marquee-bottom { bottom: 8px; }
+
+    @keyframes bgSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .marquee-text {
+      white-space: nowrap;
+      font-weight: 900;
+      font-size: 16px;
+      color: #111;
+      text-shadow: 0 1px 0 #fff, 0 0 8px #fff;
+      letter-spacing: 2px;
+      animation: marqueeMove 16s linear infinite;
+    }
+
+    .marquee-bottom .marquee-text {
+      animation-direction: reverse;
+    }
+
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==================== 实时弹幕层 ==================== */
+    .danmaku-layer {
+      position: fixed;
+      inset: 46px 0;
+      z-index: 8;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .danmaku-item {
+      position: absolute;
+      left: 100%;
+      white-space: nowrap;
+      font-weight: 900;
+      font-size: 22px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 2px solid currentColor;
+      text-shadow: 0 0 10px currentColor, 2px 2px 0 #000;
+      animation: flyDanmaku linear forwards;
+    }
+
+    @keyframes flyDanmaku {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-100vw - 120%)); }
+    }
+
+    /* ==================== 礼花粒子Canvas ==================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 850;
+      pointer-events: none;
+    }
+
+    /* ==================== 中央主神殿与两大核心按钮 ==================== */
+    .hero-center {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    .shrine-card {
+      pointer-events: auto;
+      max-width: 860px;
+      width: 94%;
+      padding: 34px 28px 36px;
+      border-radius: 36px;
+      background: radial-gradient(circle at top, rgba(45, 0, 85, 0.86), rgba(12, 0, 28, 0.92));
+      border: 5px solid #ffee00;
+      box-shadow:
+        0 0 30px #ff00cc,
+        0 0 65px #00ffff,
+        0 0 110px rgba(255, 238, 0, 0.65),
+        inset 0 0 35px rgba(255, 0, 204, 0.55);
+      text-align: center;
+      position: relative;
+      animation: shrineFloat 2.2s ease-in-out infinite alternate;
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes shrineFloat {
+      0% { transform: translateY(-6px) rotate(-0.8deg); }
+      100% { transform: translateY(6px) rotate(0.8deg); }
+    }
+
+    .crown-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff0066, #ffcc00, #00ffcc);
+      color: #000;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 2px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 20px #ffee00;
+      margin-bottom: 14px;
+      animation: badgePulse 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes badgePulse {
+      0% { transform: scale(0.96); }
+      100% { transform: scale(1.06); }
+    }
+
+    .main-title {
+      font-size: clamp(28px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ff3399, #ffee00, #00ffcc, #66a3ff, #ff3399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #2b004f) drop-shadow(0 0 18px rgba(255, 238, 0, 0.85));
+      animation: bgSlide 2s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    .sub-title {
+      font-size: clamp(14px, 2.2vw, 19px);
+      color: #fff2a6;
+      font-weight: 800;
+      text-shadow: 0 0 12px #ff00cc, 0 2px 4px #000;
+      margin-bottom: 28px;
+    }
+
+    /* 两大核心召唤按钮容器 */
+    .btn-arena {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .mega-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 32px;
+      border-radius: 999px;
+      border: 5px solid #fff;
+      cursor: pointer;
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.75), 0 0 15px #fff;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s;
+    }
+
+    .mega-btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      transform: rotate(25deg);
+      animation: shineSweep 1.8s infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .btn-shendan {
+      background: linear-gradient(135deg, #ff0055 0%, #ff7700 50%, #ffdd00 100%);
+      box-shadow:
+        0 10px 0 #8a002e,
+        0 0 30px #ff0066,
+        0 0 60px #ff9900;
+      animation: btnBounce1 1.1s ease-in-out infinite alternate;
+    }
+
+    .btn-tangge {
+      background: linear-gradient(135deg, #00c3ff 0%, #7b00ff 50%, #ff00cc 100%);
+      box-shadow:
+        0 10px 0 #38007a,
+        0 0 30px #00ffff,
+        0 0 60px #cc00ff;
+      animation: btnBounce2 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes btnBounce1 {
+      0% { transform: scale(1) rotate(-1.5deg); }
+      100% { transform: scale(1.06) rotate(1.5deg); }
+    }
+
+    @keyframes btnBounce2 {
+      0% { transform: scale(1.06) rotate(1.5deg); }
+      100% { transform: scale(1) rotate(-1.5deg); }
+    }
+
+    .mega-btn:hover {
+      transform: scale(1.13) !important;
+      filter: brightness(1.15);
+    }
+
+    .mega-btn:active {
+      transform: translateY(6px) scale(0.96) !important;
+    }
+
+    .btn-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffee00;
+      box-shadow: 0 0 15px #fff;
+      animation: avatarSpin 3s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes avatarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 整活辅助工具栏 */
+    .fun-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .mini-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #00ffff;
+      background: rgba(0, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+    }
+
+    .mini-pill:hover {
+      background: #00ffff;
+      color: #000;
+      transform: scale(1.08);
+    }
+
+    /* ==================== 炸裂视频弹窗 ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(8, 0, 20, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: modalPopIn 0.35s cubic-bezier(0.22, 1.45, 0.36, 1);
+    }
+
+    @keyframes modalPopIn {
+      0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .modal-box {
+      width: min(94vw, 680px);
+      background: linear-gradient(160deg, #240046, #0b001a);
+      border: 6px solid #ffee00;
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow:
+        0 0 40px #ff00cc,
+        0 0 80px #00ffff,
+        0 0 120px #ffee00;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: clamp(20px, 3.2vw, 28px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffee00, #ff00cc, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(255, 238, 0, 0.5);
+    }
+
+    .close-btn {
+      background: #ff0044;
+      color: #fff;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 16px #ff0044;
+      transition: transform 0.15s;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.15) rotate(90deg);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #00ffff;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+      background: #000;
+    }
+
+    .video-frame video {
+      width: 100%;
+      max-height: 62vh;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .modal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .ctrl-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #ffee00;
+      background: linear-gradient(135deg, #ff0077, #7700ff);
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 0, 153, 0.6);
+      transition: transform 0.12s;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* 屏幕震动特效 */
+    .screen-shake {
+      animation: quake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes quake {
+      10%, 90% { transform: translate3d(-6px, 4px, 0) rotate(-1deg); }
+      20%, 80% { transform: translate3d(8px, -6px, 0) rotate(1.5deg); }
+      30%, 50%, 70% { transform: translate3d(-10px, 6px, 0) rotate(-1.5deg); }
+      40%, 60% { transform: translate3d(10px, -4px, 0) rotate(1deg); }
+    }
+
+    /* 彩虹爆闪层 */
+    .flash-bang {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle, #ffffff, #ffee00, #ff00cc, #00ffff);
+    }
+
+    .flash-bang.boom {
+      animation: flashOut 0.55s ease-out forwards;
+    }
+
+    @keyframes flashOut {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 全屏彩虹爆闪层 -->
+  <div class="flash-bang" id="flashBang"></div>
+
+  <!-- 礼花粒子画布 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 顶部拉斯维加斯跑马灯 -->
+  <div class="marquee-bar marquee-top">
+    <div class="marquee-text">
+      🚨🔥 尊贵VIP通道已开启 🔥🚨 欢迎光临【燊蛋 & 唐哥】宇宙无敌超级无敌旗舰殿堂 🎉💥 点击下方按钮立即解锁隐藏神级大礼 🎁⚡ 快乐指数爆表 999999% 🚀🌈 &nbsp;&nbsp;&nbsp;&nbsp;
+      🚨🔥 尊贵VIP通道已开启 🔥🚨 欢迎光临【燊蛋 & 唐哥】宇宙无敌超级无敌旗舰殿堂 🎉💥 点击下方按钮立即解锁隐藏神级大礼 🎁⚡ 快乐指数爆表 999999% 🚀🌈
+    </div>
+  </div>
+
+  <!-- 第1层：倾斜无限滚动迪斯科照片砖墙 -->
+  <div class="disco-wall-wrap">
+    <div class="disco-wall-track" id="discoWallTrack"></div>
+  </div>
+  <div class="vignette-overlay"></div>
+
+  <!-- 第2层：旋转彩虹上帝圣光 + 舞台左右激光束 -->
+  <div class="sunburst"></div>
+  <div class="laser laser-left"></div>
+  <div class="laser laser-right"></div>
+
+  <!-- 第3层：DVD全屏乱撞悬浮大头 -->
+  <div class="dvd-layer" id="dvdLayer"></div>
+
+  <!-- 第4层：3D环绕大头星环 -->
+  <div class="orbit-stage">
+    <div class="orbit-ring" id="orbitRing"></div>
+  </div>
+
+  <!-- 底部左右探头大贴纸 -->
+  <div class="corner-peek corner-left">
+    <img src="149B5A6E-8285-4F70-84DA-9517732F014C_1_201_a.jpeg" alt="角标1" />
+  </div>
+  <div class="corner-peek corner-right">
+    <img src="1C66F57E-48D4-4613-8118-EE83FAF8312B_1_105_c.jpeg" alt="角标2" />
+  </div>
+
+  <!-- 实时弹幕层 -->
+  <div class="danmaku-layer" id="danmakuLayer"></div>
+
+  <!-- 中央核心按钮神殿 -->
+  <main class="hero-center">
+    <div class="shrine-card">
+      <div class="crown-badge">👑 宇宙第一整活盲盒 · 尊享至尊版 👑</div>
+      <h1 class="main-title">燊蛋 & 唐哥 超级大放送</h1>
+      <p class="sub-title">⚡ 全屏五重视觉轰炸已就绪 · 点击任意按钮立即空投核能快乐 ⚡</p>
+
+      <div class="btn-arena">
+        <button class="mega-btn btn-shendan" id="btnShendan">
+          <img class="btn-avatar" src="1C8CE777-E169-4DB9-838A-18F45EABA71A_1_105_c.jpeg" alt="燊蛋" />
+          <span>点我送你燊蛋</span>
+        </button>
+
+        <button class="mega-btn btn-tangge" id="btnTangge">
+          <img class="btn-avatar" src="BD172465-987A-4C41-ABBA-47BD99E42C06_1_105_c.jpeg" alt="唐哥" />
+          <span>点我送你唐哥</span>
+        </button>
+      </div>
+
+      <div class="fun-toolbar">
+        <button class="mini-pill" id="btnConfetti">🎊 疯狂撒花轰炸</button>
+        <button class="mini-pill" id="btnDanmaku">💬 发射高能弹幕</button>
+        <button class="mini-pill" id="btnBgm">🎵 开启土嗨电音BGM</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部拉斯维加斯跑马灯 -->
+  <div class="marquee-bar marquee-bottom">
+    <div class="marquee-text">
+      💎 燊蛋驾到 统统闪开 💎 唐哥登场 气场全开 💎 画面越花 快乐越炸 💎 恭喜发财 颜值爆棚 💎 精神状态遥遥领先 💎 &nbsp;&nbsp;&nbsp;&nbsp;
+      💎 燊蛋驾到 统统闪开 💎 唐哥登场 气场全开 💎 画面越花 快乐越炸 💎 恭喜发财 颜值爆棚 💎 精神状态遥遥领先 💎
+    </div>
+  </div>
+
+  <!-- 视频播放炸裂弹窗 -->
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">🎁 恭喜获得【燊蛋】一份！</h2>
+        <button class="close-btn" id="closeModalBtn" title="关闭">✕</button>
+      </div>
+
+      <div class="video-frame">
+        <video id="playerVideo" controls playsinline preload="auto"></video>
+      </div>
+
+      <div class="modal-controls">
+        <button class="ctrl-btn" data-rate="0.5">🐢 0.5x 鬼畜慢放</button>
+        <button class="ctrl-btn" data-rate="1">▶️ 1.0x 原速</button>
+        <button class="ctrl-btn" data-rate="1.5">⚡ 1.5x 加速</button>
+        <button class="ctrl-btn" data-rate="2">🚀 2.0x 狂暴</button>
+        <button class="ctrl-btn" id="switchTargetBtn">🔄 切换另一位</button>
+        <button class="ctrl-btn" id="reBoomBtn">💥 再炸一次特效</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. 资源配置（已绑定你的原始文件名） ====================
+    const PHOTOS = [
+      { src: "1C8CE777-E169-4DB9-838A-18F45EABA71A_1_105_c.jpeg", tag: "🔥颜值巅峰🔥" },
+      { src: "149B5A6E-8285-4F70-84DA-9517732F014C_1_201_a.jpeg", tag: "😂笑出腹肌😂" },
+      { src: "D39384F4-D85C-4370-8EBD-0B85747087BA_4_5005_c.jpeg", tag: "👽外星信号👽" },
+      { src: "1C66F57E-48D4-4613-8118-EE83FAF8312B_1_105_c.jpeg", tag: "🥚神级光头🥚" },
+      { src: "BD172465-987A-4C41-ABBA-47BD99E42C06_1_105_c.jpeg", tag: "👑正气凛然👑" }
+    ];
+
+    const VIDEOS = {
+      shendan: {
+        title: "🥚🎉 恭喜喜提【燊蛋】豪华大礼包！",
+        src: "d0a08237c0dc0a79d9658caa0352825a.mp4",
+        other: "tangge"
+      },
+      tangge: {
+        title: "🔥👑 恭喜召唤【唐哥】至尊出场！",
+        src: "249305b50a099b405a5f2af588ba3bd6.mp4",
+        other: "shendan"
+      }
+    };
+
+    // ==================== 2. 铺满背景照片砖墙 ====================
+    const wallTrack = document.getElementById("discoWallTrack");
+    for (let i = 0; i < 64; i++) {
+      const p = PHOTOS[i % PHOTOS.length];
+      const tile = document.createElement("div");
+      tile.className = "wall-tile";
+      tile.innerHTML = `<img src="${p.src}" alt="bg" />`;
+      wallTrack.appendChild(tile);
+    }
+
+    // ==================== 3. 3D 环绕大头星环 ====================
+    const orbitRing = document.getElementById("orbitRing");
+    const radius = Math.min(window.innerWidth, window.innerHeight) * 0.36;
+    PHOTOS.forEach((p, idx) => {
+      const angle = (360 / PHOTOS.length) * idx;
+      const item = document.createElement("div");
+      item.className = "orbit-item";
+      item.style.transform = `rotateZ(${angle}deg) translateY(-${radius}px) rotateX(-68deg)`;
+      item.innerHTML = `<img src="${p.src}" alt="orbit" />`;
+      orbitRing.appendChild(item);
+    });
+
+    // ==================== 4. DVD 全屏乱撞悬浮大头 ====================
+    const dvdLayer = document.getElementById("dvdLayer");
+    const bouncers = PHOTOS.map((p, idx) => {
+      const el = document.createElement("div");
+      el.className = "dvd-bouncer";
+      el.innerHTML = `<img src="${p.src}" alt="dvd" /><span class="dvd-tag">${p.tag}</span>`;
+      dvdLayer.appendChild(el);
+      return {
+        el,
+        x: 60 + idx * 140,
+        y: 80 + idx * 95,
+        vx: (idx % 2 === 0 ? 1 : -1) * (2.6 + idx * 0.45),
+        vy: (idx % 3 === 0 ? 1 : -1) * (2.3 + idx * 0.38),
+        size: 126
+      };
+    });
+
+    function animateDvd() {
+      const maxX = window.innerWidth - 126;
+      const maxY = window.innerHeight - 126;
+      for (const b of bouncers) {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx); }
+        if (b.x >= maxX) { b.x = maxX; b.vx = -Math.abs(b.vx); }
+        if (b.y <= 40) { b.y = 40; b.vy = Math.abs(b.vy); }
+        if (b.y >= maxY - 35) { b.y = maxY - 35; b.vy = -Math.abs(b.vy); }
+        b.el.style.left = `${b.x}px`;
+        b.el.style.top = `${b.y}px`;
+      }
+      requestAnimationFrame(animateDvd);
+    }
+    animateDvd();
+
+    // ==================== 5. 实时飞天彩色弹幕 ====================
+    const danmakuLayer = document.getElementById("danmakuLayer");
+    const DANMAKU_POOL = [
+      "666666666666 燊蛋无敌！！",
+      "唐哥来了！！全场起立鼓掌！！",
+      "这网页花哨得我眼睛要起飞了哈哈哈",
+      "前方高能预警！！核能名场面！！",
+      "精神状态十分美丽，建议直接出道",
+      "哈哈哈哈哈哈哈笑不活了家人们",
+      "尊贵皇冠VIP专属特效已拉满 👑",
+      "谁能拒绝一份热气腾腾的燊蛋呢 🥚",
+      "唐哥气场两米八！！帅炸了！！"
+    ];
+    const DANMAKU_COLORS = ["#ffee00", "#00ffff", "#ff33cc", "#00ff66", "#ff9900", "#ffffff"];
+
+    function spawnDanmaku(customText) {
+      const item = document.createElement("div");
+      item.className = "danmaku-item";
+      item.textContent = customText || DANMAKU_POOL[Math.floor(Math.random() * DANMAKU_POOL.length)];
+      item.style.color = DANMAKU_COLORS[Math.floor(Math.random() * DANMAKU_COLORS.length)];
+      item.style.top = `${Math.random() * 82}%`;
+      const duration = 5.5 + Math.random() * 4;
+      item.style.animationDuration = `${duration}s`;
+      danmakuLayer.appendChild(item);
+      setTimeout(() => item.remove(), duration * 1000 + 200);
+    }
+
+    setInterval(() => spawnDanmaku(), 1100);
+    for (let i = 0; i < 5; i++) setTimeout(() => spawnDanmaku(), i * 350);
+
+    // ==================== 6. 礼花表情粒子系统 + 鼠标拖尾 ====================
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const EMOJIS = ["🎉", "🔥", "💥", "🥚", "👑", "⚡", "🌈", "💎", "😂", "🚀"];
+    let particles = [];
+
+    function burstConfetti(cx = canvas.width / 2, cy = canvas.height / 2, count = 90) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 14;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          gravity: 0.28,
+          size: 18 + Math.random() * 20,
+          emoji: EMOJIS[Math.floor(Math.random() * EMOJIS.length)],
+          life: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25
+        });
+      }
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      if (Math.random() < 0.35) {
+        particles.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 3,
+          vy: -1 - Math.random() * 2,
+          gravity: 0.05,
+          size: 16,
+          emoji: EMOJIS[Math.floor(Math.random() * EMOJIS.length)],
+          life: 1,
+          decay: 0.03,
+          rot: 0,
+          vRot: 0.1
+        });
+      }
+    });
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.font = `${p.size}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.emoji, 0, 0);
+        ctx.restore();
+      }
+      requestAnimationFrame(renderParticles);
+    }
+    renderParticles();
+
+    // ==================== 7. Web Audio API 气喇叭特效 & 土嗨电音BGM ====================
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmPlaying = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playAirhorn() {
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const freqs = [392, 493.88, 587.33, 783.99];
+        freqs.forEach((f) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(f * 0.92, now);
+          osc.frequency.exponentialRampToValueAtTime(f, now + 0.08);
+          osc.frequency.setValueAtTime(f, now + 0.35);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.56);
+        });
+      } catch (e) {}
+    }
+
+    function toggleBgm(forceState) {
+      const btn = document.getElementById("btnBgm");
+      const target = typeof forceState === "boolean" ? forceState : !bgmPlaying;
+      if (!target) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+        bgmPlaying = false;
+        btn.textContent = "🎵 开启土嗨电音BGM";
+        return;
+      }
+      ensureAudio();
+      bgmPlaying = true;
+      btn.textContent = "🔇 关闭土嗨电音BGM";
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
+      let step = 0;
+      bgmTimer = setInterval(() => {
+        if (!bgmPlaying) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = step % 2 === 0 ? "square" : "sawtooth";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+        step++;
+      }, 180);
+    }
+
+    // ==================== 8. 核心按钮点击 & 视频自动播放弹窗 ====================
+    const videoModal = document.getElementById("videoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const playerVideo = document.getElementById("playerVideo");
+    const flashBang = document.getElementById("flashBang");
+    let currentKey = "shendan";
+    let wasBgmOn = false;
+
+    function triggerMegaEffect(x, y) {
+      playAirhorn();
+      burstConfetti(x, y, 120);
+      for (let i = 0; i < 6; i++) spawnDanmaku();
+      flashBang.classList.remove("boom");
+      void flashBang.offsetWidth;
+      flashBang.classList.add("boom");
+
+      document.body.classList.remove("screen-shake");
+      void document.body.offsetWidth;
+      document.body.classList.add("screen-shake");
+    }
+
+    function openVideoModal(key, event) {
+      currentKey = key;
+      const cfg = VIDEOS[key];
+      const cx = event ? event.clientX : window.innerWidth / 2;
+      const cy = event ? event.clientY : window.innerHeight / 2;
+      triggerMegaEffect(cx, cy);
+
+      if (bgmPlaying) {
+        wasBgmOn = true;
+        toggleBgm(false);
+      }
+
+      modalTitle.textContent = cfg.title;
+      videoModal.classList.add("active");
+      playerVideo.src = cfg.src;
+      playerVideo.currentTime = 0;
+      playerVideo.playbackRate = 1;
+      playerVideo.muted = false;
+      playerVideo.play().catch(() => {
+        playerVideo.muted = true;
+        playerVideo.play();
+      });
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.remove("active");
+      playerVideo.pause();
+      playerVideo.removeAttribute("src");
+      playerVideo.load();
+      if (wasBgmOn) {
+        wasBgmOn = false;
+        toggleBgm(true);
+      }
+    }
+
+    document.getElementById("btnShendan").addEventListener("click", (e) => openVideoModal("shendan", e));
+    document.getElementById("btnTangge").addEventListener("click", (e) => openVideoModal("tangge", e));
+    document.getElementById("closeModalBtn").addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    document.getElementById("switchTargetBtn").addEventListener("click", (e) => {
+      openVideoModal(VIDEOS[currentKey].other, e);
+    });
+
+    document.getElementById("reBoomBtn").addEventListener("click", (e) => {
+      triggerMegaEffect(e.clientX, e.clientY);
+    });
+
+    document.querySelectorAll("[data-rate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playerVideo.playbackRate = parseFloat(btn.dataset.rate);
+      });
+    });
+
+    document.getElementById("btnConfetti").addEventListener("click", (e) => {
+      triggerMegaEffect(e.clientX, e.clientY);
+    });
+
+    document.getElementById("btnDanmaku").addEventListener("click", () => {
+      for (let i = 0; i < 8; i++) setTimeout(() => spawnDanmaku(), i * 120);
+    });
+
+    document.getElementById("btnBgm").addEventListener("click", () => toggleBgm());
+
+    // 开场自动来一波欢迎撒花
+    window.addEventListener("load", () => {
+      burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 100);
+    });
+  </script>
+</body>
+</html>
